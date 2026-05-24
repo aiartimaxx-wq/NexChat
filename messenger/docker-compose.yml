@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  server:
+    build: ./server
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - JWT_SECRET=${JWT_SECRET:-change-me-in-production}
+      - BASE_URL=${BASE_URL:-http://localhost:3001}
+    volumes:
+      - ./server/uploads:/app/uploads
+      - ./server/messenger.db:/app/messenger.db
+    restart: unless-stopped
+
+  client:
+    build: ./client
+    ports:
+      - "3000:80"
+    depends_on:
+      - server
+    restart: unless-stopped
+
+volumes:
+  uploads:
+  db:
